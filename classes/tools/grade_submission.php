@@ -138,10 +138,13 @@ class grade_submission extends base_tool {
         $targetgroupid = !empty($params['group_id']) ? (int)$params['group_id'] : 0;
 
         // H7 & M1: Enforce capability via base_tool helper.
-        [$cm, $course, $context] = $this->require_cm_access($cmid, 'mod/assign:grade');
+        [$cm, $course, $context] = $this->require_cm_access($cmid, 'mod/assign:grade', 'assign');
 
         $assign = new \assign($context, $cm, $course);
         $instance = $assign->get_instance();
+        if ((int)$instance->course !== (int)$course->id) {
+            throw new moodle_exception('invalidcoursemoduleid', 'error', '', $cmid);
+        }
 
         // M2: Group isolation.
         $groupmode = groups_get_activity_groupmode($cm);

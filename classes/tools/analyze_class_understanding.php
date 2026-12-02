@@ -79,9 +79,9 @@ class analyze_class_understanding extends base_tool {
 
         $cmid = (int)($params['cmid'] ?? 0);
         $groupid = isset($params['group_id']) ? (int)$params['group_id'] : 0;
-        [$cm, $course, $context] = $this->require_cm_access($cmid, 'mod/quiz:viewreports');
+        [$cm, $course, $context] = $this->require_cm_access($cmid, 'mod/quiz:viewreports', 'quiz');
 
-        $quiz = $DB->get_record('quiz', ['id' => $cm->instance], '*', MUST_EXIST);
+        $quiz = $DB->get_record('quiz', ['id' => $cm->instance, 'course' => $course->id], '*', MUST_EXIST);
 
         // M2 & L4: Enforce group isolation for separate groups.
         $isseparategroups = ($course->groupmode == SEPARATEGROUPS || groups_get_activity_groupmode($cm) == SEPARATEGROUPS);
