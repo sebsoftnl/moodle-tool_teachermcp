@@ -233,6 +233,22 @@ final class teaching_boundaries_test extends \advanced_testcase {
         $this->assertSame([], $empty['at_risk_students']);
     }
 
+    /**
+     * Type-specific tools reject an unsupported activity before processing it.
+     */
+    public function test_type_specific_tools_reject_page_modules(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $generator = self::getDataGenerator();
+        $course = $generator->create_course();
+        $page = $generator->create_module('page', ['course' => $course->id]);
+        $params = ['cmid' => (int)$page->cmid];
+
+        foreach ([new analyze_class_understanding(), new grade_submission(), new prepare_grading_session()] as $tool) {
+            $this->assert_unchanged(fn() => $tool->execute($params), 'invalidcoursemoduleid');
+        }
+    }
+
     public function test_native_capability_denials_preserve_domain_state(): void {
         global $DB;
         [$course, $teacher, $students] = $this->fixture();

@@ -1,3 +1,6 @@
+Version 1.0.3.2 (build 2026120200)
+* Security: enforce activity type and course checks in the quiz analytics and assignment grading tools.
+
 Version 1.0.3.1 (build 2026112501)
 * CI: skip the 10 MiB upload boundary test when Moodle's effective upload limit is 10 MiB or lower. Plugin upload behavior and CI configuration are unchanged.
 

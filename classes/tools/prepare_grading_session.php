@@ -89,10 +89,13 @@ class prepare_grading_session extends base_tool {
         $onlyungraded = !empty($params['only_ungraded'] ?? true);
         $limit = min(50, max(1, (int)($params['limit'] ?? 10)));
 
-        [$cm, $course, $context] = $this->require_cm_access($cmid, 'mod/assign:grade');
+        [$cm, $course, $context] = $this->require_cm_access($cmid, 'mod/assign:grade', 'assign');
 
         $assign = new \assign($context, $cm, $course);
         $assigninstance = $assign->get_instance();
+        if ((int)$assigninstance->course !== (int)$course->id) {
+            throw new moodle_exception('invalidcoursemoduleid', 'error', '', $cmid);
+        }
 
         // Check grading criteria / rubric / marking guide.
         $gradinginfo = grade_get_grades($course->id, 'mod', 'assign', $assigninstance->id);
